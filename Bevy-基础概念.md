@@ -98,14 +98,11 @@ fn setup(mut commands: Commands, asset_server: Res<AssetServer>) {
     // 创建一个玩家实体
     commands.spawn((
         Player,
-        SpriteBundle {
-            texture: asset_server.load("textures/player.png"),
-            transform: Transform::from_xyz(0.0, 0.0, 0.0),
-            ..default()
-        },
+        Sprite::from_image(
+            asset_server.load("textures/player.png")
+        ),
     ));
 
     // 创建一个相机实体
     commands.spawn(Camera2d);
 }
-```
